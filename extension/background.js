@@ -66,8 +66,10 @@ function buildSingleFilename(rawName, extension) {
   const ext = String(extension || "jpg").toLowerCase();
   const folder = "behance-grabber";
   const safeBase = String(rawName || "image")
-    .replace(/\.[a-z0-9]{2,5}$/i, "")
-    .replace(/[<>:"/\\|?*\x00-\x1f]/g, "_")
+    .replace(/\.(?:jpe?g|png|webp|gif|avif|bmp|tiff?)$/i, "")
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/^[.\s-]+|[.\s-]+$/g, "")
     .trim() || "image";
   return `${folder}/${safeBase}.${ext}`;
 }

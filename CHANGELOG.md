@@ -4,6 +4,11 @@ All notable changes to BeRaw are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.1.9] — 2026-12-07
+
+### Changed
+- Downloaded filenames (both per-image downloads and batched ZIP entries/archives) now automatically include the Behance creator name and project title (e.g. `Creator - Project Title_01.jpg`) instead of raw CDN hashes, with clean fallbacks when metadata is unavailable. Closes #1.
+
 ## [0.1.8] — 2026-04-22
 
 First public release.
@@ -19,5 +24,6 @@ First public release.
 - Built-in update checker that compares the installed version against GitHub Releases.
 - Preferences persisted via `chrome.storage.local` (language and output format survive reopen).
 
-[Unreleased]: https://github.com/hooosberg/BeRaw/compare/v0.1.8...HEAD
+[Unreleased]: https://github.com/hooosberg/BeRaw/compare/v0.1.9...HEAD
+[0.1.9]: https://github.com/hooosberg/BeRaw/releases/tag/v0.1.9
 [0.1.8]: https://github.com/hooosberg/BeRaw/releases/tag/v0.1.8

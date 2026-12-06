@@ -19,7 +19,7 @@ export async function buildImagesArchive(images, outputFormat = "auto") {
 
   for (let index = 0; index < images.length; index += 1) {
     try {
-      entries.push(await buildArchiveEntry(images[index], index, normalizedFormat));
+      entries.push(await buildArchiveEntry(images[index], index, normalizedFormat, images.length));
     } catch (error) {
       failures.push({
         index,
@@ -42,11 +42,11 @@ export async function buildImagesArchive(images, outputFormat = "auto") {
   };
 }
 
-async function buildArchiveEntry(image, index, outputFormat = "auto") {
+async function buildArchiveEntry(image, index, outputFormat = "auto", totalCount = 0) {
   const normalizedAsset = await fetchAndNormalizeImage(image, outputFormat);
 
   return {
-    name: buildArchiveEntryName(image, index, normalizedAsset.extension),
+    name: buildArchiveEntryName(image, index, normalizedAsset.extension, totalCount),
     bytes: new Uint8Array(await normalizedAsset.blob.arrayBuffer()),
     converted: normalizedAsset.converted
   };
@@ -211,17 +211,40 @@ function resolveOutputMimeType(outputFormat, sourceMimeType, hasTransparency) {
   return sourceMimeType === PNG_MIME_TYPE || hasTransparency ? PNG_MIME_TYPE : JPEG_MIME_TYPE;
 }
 
+function cleanProjectSegment(input, maxLen = 80) {
+  return String(input || "")
+    .replace(/\s*(?:on Behance|::\s*Behance|\|\s*Behance|-\s*Behance)\s*$/i, "")
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/^[.\s-]+|[.\s-]+$/g, "")
+    .slice(0, maxLen)
+    .trim();
+}
+
+function buildProjectLabel(image) {
+  const creator = cleanProjectSegment(image?.creator || "", 48);
+  const projectTitle = cleanProjectSegment(image?.projectTitle || image?.pageTitle || "", 80);
+  const combined = [creator, projectTitle].filter(Boolean).join(" - ");
+  return combined || "behance-page";
+}
+
 function buildArchiveFilename(image) {
-  const folderName = sanitizeSegment(image?.pageTitle || "behance-page");
+  const folderName = buildProjectLabel(image);
   return `behance-grabber/${folderName}.zip`;
 }
 
-function buildArchiveEntryName(image, index, extension = "jpg") {
-  const folderName = sanitizeSegment(image?.pageTitle || "behance-page");
-  const basename = extractBasename(image?.originalUrl || image?.url, index);
-  const safeBasename = `${basename}.${normalizeExtension(extension)}`.replace(/[<>:"/\\|?*\x00-\x1f]/g, "_");
-  const order = String(index + 1).padStart(3, "0");
+function buildArchiveEntryName(image, index, extension = "jpg", totalCount = 0) {
+  const folderName = buildProjectLabel(image);
+  const ext = normalizeExtension(extension);
+  const padWidth = totalCount >= 100 ? 3 : 2;
+  const order = String(index + 1).padStart(padWidth, "0");
 
+  if (folderName !== "behance-page") {
+    return `${folderName}/${folderName}_${order}.${ext}`;
+  }
+
+  const basename = extractBasename(image?.originalUrl || image?.url, index);
+  const safeBasename = `${basename}.${ext}`.replace(/[<>:"/\\|?*\x00-\x1f]/g, "_");
   return `${folderName}/${order}-${safeBasename}`;
 }
 

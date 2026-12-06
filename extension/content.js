@@ -130,16 +130,22 @@ function applySelectionClasses() {
 function collectImages() {
   const entries = new Map();
   const imgElMap = new Map();
+  const meta = extractProjectMetadata();
 
   collectFromImageTags(entries, imgElMap);
 
-  const images = Array.from(entries.values())
-    .sort(sortImages)
-    .map((image, index) => ({
-      ...image,
-      id: `behance-image-${index + 1}`,
-      pageTitle: document.title
-    }));
+  const sorted = Array.from(entries.values()).sort(sortImages);
+  const totalCount = sorted.length;
+  const images = sorted.map((image, index) => ({
+    ...image,
+    id: `behance-image-${index + 1}`,
+    imageIndex: index + 1,
+    totalCount,
+    pageTitle: document.title,
+    creator: meta.creator,
+    projectTitle: meta.projectTitle,
+    projectId: meta.projectId
+  }));
 
   injectOverlays(images, imgElMap);
 
@@ -436,7 +442,7 @@ async function runDownload(buttonEl, imageData) {
       url: imageData.url,
       originalUrl: imageData.originalUrl,
       format: overlayState.outputFormat || "original",
-      filename: deriveDownloadFilename(imageData.originalUrl || imageData.url),
+      filename: deriveDownloadFilename(imageData),
       pageTitle: imageData.pageTitle || document.title
     });
 
@@ -477,9 +483,223 @@ async function runDownload(buttonEl, imageData) {
   }
 }
 
-function deriveDownloadFilename(url) {
+const BEHANCE_RESERVED_PATHS = new Set([
+  "gallery", "search", "assets", "hire", "joblist", "jobs", "for_you",
+  "following", "discover", "live", "galleries", "pro", "about", "misc",
+  "onboarding", "settings", "notifications", "inbox", "collections",
+  "moodboards", "adobe", "login", "signup"
+]);
+
+function sanitizeFilenamePart(value, maxLen = 80) {
+  return String(value || "")
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/^[.\s-]+|[.\s-]+$/g, "")
+    .slice(0, maxLen)
+    .trim();
+}
+
+function cleanBehanceTitle(rawTitle) {
+  return sanitizeFilenamePart(
+    String(rawTitle || "").replace(/\s*(?:on Behance|::\s*Behance|\|\s*Behance|-\s*Behance)\s*$/i, ""),
+    80
+  );
+}
+
+function extractProjectIdFromLocation() {
+  const match = window.location.pathname.match(/\/gallery\/(\d+)/i);
+  return match ? match[1] : "";
+}
+
+function findMatchingStoreProject(node, projectId, depth = 0) {
+  if (!node || typeof node !== "object" || depth > 8) return null;
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      const hit = findMatchingStoreProject(item, projectId, depth + 1);
+      if (hit) return hit;
+    }
+    return null;
+  }
+  if (
+    projectId &&
+    String(node.id || "") === projectId &&
+    (Array.isArray(node.owners) || typeof node.name === "string")
+  ) {
+    return node;
+  }
+  for (const value of Object.values(node)) {
+    if (value && typeof value === "object") {
+      const hit = findMatchingStoreProject(value, projectId, depth + 1);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
+function extractFromStoreState(projectId) {
+  if (!projectId) return { creator: "", projectTitle: "" };
   try {
-    const pathname = new URL(url).pathname;
+    const el = document.querySelector("script#beconfig-store_state");
+    if (!el?.textContent) return { creator: "", projectTitle: "" };
+    const data = JSON.parse(el.textContent);
+    const project = findMatchingStoreProject(data, projectId);
+    if (!project) return { creator: "", projectTitle: "" };
+
+    const owners = Array.isArray(project.owners) ? project.owners : [];
+    const ownerNames = owners
+      .map((o) => sanitizeFilenamePart(o?.display_name || o?.username || "", 40))
+      .filter(Boolean);
+    const creator = ownerNames.slice(0, 2).join(" & ");
+    const projectTitle = cleanBehanceTitle(project.name || "");
+    return { creator, projectTitle };
+  } catch {
+    return { creator: "", projectTitle: "" };
+  }
+}
+
+function extractProfileSlugFromHref(href) {
+  if (!href) return "";
+  try {
+    const url = new URL(href, window.location.origin);
+    if (!/(?:^|\.)behance\.net$/i.test(url.hostname)) return "";
+    const parts = url.pathname.split("/").filter(Boolean);
+    if (parts.length !== 1) return "";
+    const slug = parts[0];
+    if (!slug || BEHANCE_RESERVED_PATHS.has(slug.toLowerCase())) return "";
+    return slug;
+  } catch {
+    return "";
+  }
+}
+
+function extractCreatorFromDom() {
+  const selectors = [
+    'a[class*="ProjectInfo-ownerLink"]',
+    'a[class*="ProjectInfo-userName"]',
+    'a[class*="UserInfo-userName"]',
+    'a[class*="OwnerName"]',
+    '[class*="Project-owner"] a[href]',
+    '[class*="ProjectHeader"] a[href]',
+    '[data-testid*="owner"] a[href]',
+    'header a[href*="behance.net/"]'
+  ];
+
+  const found = [];
+  const seen = new Set();
+
+  for (const selector of selectors) {
+    let nodes = [];
+    try {
+      nodes = Array.from(document.querySelectorAll(selector));
+    } catch {
+      continue;
+    }
+    for (const anchor of nodes) {
+      const slug = extractProfileSlugFromHref(anchor.getAttribute("href") || anchor.href);
+      if (!slug) continue;
+      const rawText = (anchor.textContent || "").trim();
+      const label = sanitizeFilenamePart(
+        rawText && !/^follow$/i.test(rawText) && !/^multiple owners$/i.test(rawText) ? rawText : slug,
+        40
+      );
+      if (!label) continue;
+      const key = label.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        found.push(label);
+      }
+      if (found.length >= 2) {
+        return found.join(" & ");
+      }
+    }
+    if (found.length > 0) {
+      return found.join(" & ");
+    }
+  }
+
+  return "";
+}
+
+function extractFromJsonLd() {
+  try {
+    const scripts = document.querySelectorAll('script[type="application/ld+json"]');
+    for (const script of scripts) {
+      if (!script.textContent) continue;
+      const parsed = JSON.parse(script.textContent);
+      const items = Array.isArray(parsed) ? parsed : [parsed];
+      for (const item of items) {
+        const author = item?.author || item?.creator;
+        if (!author) continue;
+        const list = Array.isArray(author) ? author : [author];
+        const names = list
+          .map((a) => sanitizeFilenamePart(typeof a === "string" ? a : a?.name || a?.alternateName || "", 40))
+          .filter(Boolean);
+        if (names.length > 0) {
+          return {
+            creator: names.slice(0, 2).join(" & "),
+            projectTitle: cleanBehanceTitle(item?.name || item?.headline || "")
+          };
+        }
+      }
+    }
+  } catch {
+    // Ignore malformed JSON-LD blocks
+  }
+  return { creator: "", projectTitle: "" };
+}
+
+function extractProjectMetadata() {
+  const projectId = extractProjectIdFromLocation();
+  const fromStore = extractFromStoreState(projectId);
+  const fromJsonLd = !fromStore.creator || !fromStore.projectTitle ? extractFromJsonLd() : { creator: "", projectTitle: "" };
+
+  let creator = fromStore.creator || extractCreatorFromDom() || fromJsonLd.creator || "";
+  if (!creator) {
+    const pathSlug = extractProfileSlugFromHref(window.location.href);
+    if (pathSlug) {
+      creator = sanitizeFilenamePart(pathSlug, 40);
+    }
+  }
+
+  const h1Text = cleanBehanceTitle(
+    document.querySelector('[class*="Project-title"], [class*="ProjectInfo-projectTitle"], main h1, h1')?.textContent || ""
+  );
+  const ogTitle = cleanBehanceTitle(
+    document.querySelector('meta[property="og:title"]')?.getAttribute("content") || ""
+  );
+  const docTitle = cleanBehanceTitle(document.title || "");
+
+  const projectTitle = fromStore.projectTitle || h1Text || ogTitle || fromJsonLd.projectTitle || docTitle || "";
+
+  return {
+    creator: sanitizeFilenamePart(creator, 48),
+    projectTitle: sanitizeFilenamePart(projectTitle, 80),
+    projectId
+  };
+}
+
+function deriveDownloadFilename(imageOrUrl) {
+  if (imageOrUrl && typeof imageOrUrl === "object") {
+    const liveMeta = extractProjectMetadata();
+    const creator = sanitizeFilenamePart(imageOrUrl.creator || liveMeta.creator, 48);
+    const projectTitle = sanitizeFilenamePart(
+      imageOrUrl.projectTitle || liveMeta.projectTitle || cleanBehanceTitle(imageOrUrl.pageTitle || document.title),
+      80
+    );
+    const total = Number(imageOrUrl.totalCount) || 0;
+    const padWidth = total >= 100 ? 3 : 2;
+    const order = String(Number(imageOrUrl.imageIndex) || 1).padStart(padWidth, "0");
+
+    const prefix = [creator, projectTitle].filter(Boolean).join(" - ");
+    if (prefix) {
+      return `${prefix}_${order}`;
+    }
+
+    return deriveDownloadFilename(imageOrUrl.originalUrl || imageOrUrl.url);
+  }
+
+  try {
+    const pathname = new URL(imageOrUrl).pathname;
     return pathname.split("/").filter(Boolean).pop() || "image.jpg";
   } catch {
     return "image.jpg";

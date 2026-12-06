@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BeRaw — Behance Raw Image Grabber",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Scan any Behance project and download raw, full-size images — single or batched ZIP. Behance 原图批量下载工具。",
   "permissions": [
     "activeTab",
