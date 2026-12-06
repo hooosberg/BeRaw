@@ -6,7 +6,7 @@
 
 **Behance 原圖抓取器——從任意 Behance 專案中取出未壓縮的大圖，單張或整包 ZIP。**
 
-[官網](https://hooosberg.com/apps/beraw/) · [Chrome Web Store](https://chromewebstore.google.com/detail/beraw-%E2%80%94-behance-raw-image/ghhedamclfpgcnpfclmefepnacnkngio?authuser=0&hl=en) · [回報問題](https://github.com/hooosberg/BeRaw/issues)
+[官網](https://hooosberg.com/) · [Chrome Web Store](https://chromewebstore.google.com/detail/beraw-%E2%80%94-behance-raw-image/ghhedamclfpgcnpfclmefepnacnkngio?authuser=0&hl=en) · [回報問題](https://github.com/hooosberg/BeRaw/issues)
 
 </div>
 

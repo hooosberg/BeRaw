@@ -6,7 +6,7 @@
 
 **Extracteur d'images brutes pour Behance — récupérez les originaux pleine taille de n'importe quel projet Behance, un par un ou en ZIP.**
 
-[Site](https://hooosberg.com/apps/beraw/) · [Chrome Web Store](https://chromewebstore.google.com/detail/beraw-%E2%80%94-behance-raw-image/ghhedamclfpgcnpfclmefepnacnkngio?authuser=0&hl=en) · [Signaler un problème](https://github.com/hooosberg/BeRaw/issues)
+[Site](https://hooosberg.com/) · [Chrome Web Store](https://chromewebstore.google.com/detail/beraw-%E2%80%94-behance-raw-image/ghhedamclfpgcnpfclmefepnacnkngio?authuser=0&hl=en) · [Signaler un problème](https://github.com/hooosberg/BeRaw/issues)
 
 </div>
 

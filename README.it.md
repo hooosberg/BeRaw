@@ -6,7 +6,7 @@
 
 **Estrattore di immagini originali da Behance — porta via file grezzi a piena dimensione da qualsiasi progetto Behance, uno alla volta o tutti in uno ZIP.**
 
-[Sito](https://hooosberg.com/apps/beraw/) · [Chrome Web Store](https://chromewebstore.google.com/detail/beraw-%E2%80%94-behance-raw-image/ghhedamclfpgcnpfclmefepnacnkngio?authuser=0&hl=en) · [Segnalare un problema](https://github.com/hooosberg/BeRaw/issues)
+[Sito](https://hooosberg.com/) · [Chrome Web Store](https://chromewebstore.google.com/detail/beraw-%E2%80%94-behance-raw-image/ghhedamclfpgcnpfclmefepnacnkngio?authuser=0&hl=en) · [Segnalare un problema](https://github.com/hooosberg/BeRaw/issues)
 
 </div>
 

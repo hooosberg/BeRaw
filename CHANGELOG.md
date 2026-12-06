@@ -4,6 +4,11 @@ All notable changes to BeRaw are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.1.10] — 2026-12-07
+
+### Changed
+- Updated in-extension website/author links and added a subtle footer linking to `hooosberg.com` (blog & indie tools) so users are no longer routed to a retired placeholder page.
+
 ## [0.1.9] — 2026-12-07
 
 ### Changed
@@ -24,6 +29,7 @@ First public release.
 - Built-in update checker that compares the installed version against GitHub Releases.
 - Preferences persisted via `chrome.storage.local` (language and output format survive reopen).
 
-[Unreleased]: https://github.com/hooosberg/BeRaw/compare/v0.1.9...HEAD
+[Unreleased]: https://github.com/hooosberg/BeRaw/compare/v0.1.10...HEAD
+[0.1.10]: https://github.com/hooosberg/BeRaw/releases/tag/v0.1.10
 [0.1.9]: https://github.com/hooosberg/BeRaw/releases/tag/v0.1.9
 [0.1.8]: https://github.com/hooosberg/BeRaw/releases/tag/v0.1.8

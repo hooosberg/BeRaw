@@ -6,7 +6,7 @@
 
 **Trình lấy ảnh gốc Behance — kéo file nguyên bản, đầy đủ kích thước từ mọi dự án Behance, từng tấm hoặc gộp trong ZIP.**
 
-[Trang web](https://hooosberg.com/apps/beraw/) · [Chrome Web Store](https://chromewebstore.google.com/detail/beraw-%E2%80%94-behance-raw-image/ghhedamclfpgcnpfclmefepnacnkngio?authuser=0&hl=en) · [Báo lỗi](https://github.com/hooosberg/BeRaw/issues)
+[Trang web](https://hooosberg.com/) · [Chrome Web Store](https://chromewebstore.google.com/detail/beraw-%E2%80%94-behance-raw-image/ghhedamclfpgcnpfclmefepnacnkngio?authuser=0&hl=en) · [Báo lỗi](https://github.com/hooosberg/BeRaw/issues)
 
 </div>
 

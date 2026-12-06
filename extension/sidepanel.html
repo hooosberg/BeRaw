@@ -13,7 +13,7 @@
           <img class="app__logo" src="icons/icon-48.png" alt="BeRaw">
           <div class="app__brand-text">
             <h1 data-i18n="appName">BeRaw</h1>
-            <p class="eyebrow"><span data-i18n="appTagline">Behance raw-image grabber</span> · v 0.1.8</p>
+            <p class="eyebrow"><span data-i18n="appTagline">Behance raw-image grabber</span> · v 0.1.10</p>
           </div>
         </div>
         <div class="app__actions">
@@ -71,6 +71,16 @@
       <p id="statusMessage" class="status status--info" data-i18n="statusWaiting">Open a Behance page and BeRaw will scan it automatically.</p>
 
       <section id="imageGrid" class="image-grid" aria-live="polite"></section>
+
+      <footer class="app__footer">
+        <span>by <a href="https://hooosberg.com/" target="_blank" rel="noreferrer noopener">hooosberg.com</a></span>
+        <span aria-hidden="true">·</span>
+        <a href="https://hooosberg.com/en/blog/" target="_blank" rel="noreferrer noopener">Blog</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://leantake.hooosberg.com/" target="_blank" rel="noreferrer noopener">LeanTake</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://agentlimb.com/" target="_blank" rel="noreferrer noopener">AgentLimb</a>
+      </footer>
     </main>
 
     <div id="settingsOverlay" class="overlay" hidden>
@@ -120,9 +130,9 @@
             </div>
             <dl class="about-grid">
               <dt data-i18n="aboutVersion">Version</dt>
-              <dd id="aboutVersionValue">v 0.1.8</dd>
+              <dd id="aboutVersionValue">v 0.1.10</dd>
               <dt data-i18n="aboutAuthor">Author</dt>
-              <dd><a href="https://github.com/hooosberg" target="_blank" rel="noreferrer noopener">hooosberg</a></dd>
+              <dd><a href="https://hooosberg.com/" target="_blank" rel="noreferrer noopener">hooosberg</a></dd>
               <dt data-i18n="aboutLicense">License</dt>
               <dd><a href="https://github.com/hooosberg/BeRaw/blob/main/LICENSE" target="_blank" rel="noreferrer noopener">BSL 1.1</a></dd>
               <dt data-i18n="aboutContact">Contact</dt>
@@ -135,8 +145,12 @@
             </div>
 
             <div class="about-links">
-              <a class="about-link" id="linkHome" href="https://hooosberg.com/apps/beraw/" target="_blank" rel="noreferrer noopener">
-                <span data-i18n="aboutHome">Website</span>
+              <a class="about-link" id="linkHome" href="https://hooosberg.com/" target="_blank" rel="noreferrer noopener">
+                <span data-i18n="aboutHome">Website &amp; Blog (hooosberg.com)</span>
+                <span class="about-link__arrow">↗</span>
+              </a>
+              <a class="about-link" id="linkBlog" href="https://hooosberg.com/en/blog/" target="_blank" rel="noreferrer noopener">
+                <span>Indie Dev Blog &amp; More Apps</span>
                 <span class="about-link__arrow">↗</span>
               </a>
               <a class="about-link" id="linkGithub" href="https://github.com/hooosberg/BeRaw" target="_blank" rel="noreferrer noopener">

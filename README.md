@@ -13,8 +13,8 @@
   <a href="https://chromewebstore.google.com/detail/beraw-%E2%80%94-behance-raw-image/ghhedamclfpgcnpfclmefepnacnkngio?authuser=0&hl=en">
     <img src="https://img.shields.io/badge/Install-Chrome_Web_Store-1a73e8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install from Chrome Web Store">
   </a>
-  <a href="https://hooosberg.com/apps/beraw/">
-    <img src="https://img.shields.io/badge/Website-hooosberg.com/apps/beraw/-F5A623?style=for-the-badge" alt="Website">
+  <a href="https://hooosberg.com/">
+    <img src="https://img.shields.io/badge/Blog_%26_Apps-hooosberg.com-F5A623?style=for-the-badge" alt="Website & Blog">
   </a>
   <a href="https://github.com/hooosberg/BeRaw">
     <img src="https://img.shields.io/github/stars/hooosberg/BeRaw?style=for-the-badge&logo=github&label=Star&color=24292f" alt="Star on GitHub">
@@ -167,7 +167,8 @@ Bug reports, translation fixes, and new locales welcome. For translations, edit 
 
 ## Resources
 
-- **Website**: [hooosberg.com/apps/beraw/](https://hooosberg.com/apps/beraw/)
+- **Author Website & Blog**: [hooosberg.com](https://hooosberg.com/) · [Indie Dev Blog](https://hooosberg.com/en/blog/)
+- **Project Page**: [hooosberg.github.io/BeRaw](https://hooosberg.github.io/BeRaw/)
 - **Download**: [Chrome Web Store](https://chromewebstore.google.com/detail/beraw-%E2%80%94-behance-raw-image/ghhedamclfpgcnpfclmefepnacnkngio?authuser=0&hl=en)
 - **License (web-formatted)**: [github.com/hooosberg/BeRaw/blob/main/LICENSE](https://github.com/hooosberg/BeRaw/blob/main/LICENSE)
 - **Terms of Service**: [hooosberg.com/terms/](https://hooosberg.com/terms/)
@@ -182,17 +183,16 @@ Bug reports, translation fixes, and new locales welcome. For translations, edit 
 
 BeRaw only downloads publicly accessible Behance images. Works on Behance are the property of their creators — please use BeRaw for personal reference, mood boards, and design research, and follow [Behance's Terms of Use](https://www.behance.net/misc/terms). If you use a creator's work, credit them.
 
-## Sibling projects
+## More by hooosberg
 
-Built by [hooosberg](https://github.com/hooosberg):
+Built by [hooosberg](https://hooosberg.com/) ([Blog](https://hooosberg.com/en/blog/) · [GitHub](https://github.com/hooosberg)):
 
-- [AgentLimb](https://agentlimb.com) — teach AI to control your browser
-- [Packpour](https://hooosberg.com/apps/packpour/) — App Store Connect locale filler
-- [WitNote](https://hooosberg.com/apps/witnote/) — local-first AI writing companion
-- [GlotShot](https://hooosberg.com/apps/glotshot/) — perfect App Store preview images
-- [TrekReel](https://hooosberg.com/apps/trekreel/) — outdoor trails, cinematic reels
-- [DOMPrompter](https://hooosberg.com/apps/domprompter/) — visualize DOM for AI code
-- [UIXskills](https://uixskills.com) — AI → JSON → Whiteboard → UI
+- [LeanTake](https://leantake.hooosberg.com/) — native macOS screen recorder & live annotation utility (one-time purchase)
+- [TrekReel](https://trekreel.hooosberg.com/) — 3D outdoor GPS trail animations & 3D-printable terrain models
+- [WitNote](https://hooosberg.com/en/apps/witnote/) — local-first calm Markdown writing app for macOS & iOS
+- [Rushi](https://hooosberg.com/en/apps/rushi/) — ink-wash minimalist mindfulness & stress-relief app for Apple devices
+- [AgentLimb](https://agentlimb.com/) — MIT open-source Chrome extension + local MCP bridge for AI browser automation
+- [SOP.md](https://hooosberg.com/sop/) — open plain-text workflow & procedural memory specification for AI agents
 
 ## Friends
 
