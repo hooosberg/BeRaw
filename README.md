@@ -168,7 +168,6 @@ Bug reports, translation fixes, and new locales welcome. For translations, edit 
 ## Resources
 
 - **Author Website & Blog**: [hooosberg.com](https://hooosberg.com/) · [Indie Dev Blog](https://hooosberg.com/en/blog/)
-- **Project Page**: [hooosberg.github.io/BeRaw](https://hooosberg.github.io/BeRaw/)
 - **Download**: [Chrome Web Store](https://chromewebstore.google.com/detail/beraw-%E2%80%94-behance-raw-image/ghhedamclfpgcnpfclmefepnacnkngio?authuser=0&hl=en)
 - **License (web-formatted)**: [github.com/hooosberg/BeRaw/blob/main/LICENSE](https://github.com/hooosberg/BeRaw/blob/main/LICENSE)
 - **Terms of Service**: [hooosberg.com/terms/](https://hooosberg.com/terms/)
